@@ -1,0 +1,227 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Gasogi Unuited</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <meta name="description" content="Gasogi Unuited — official club website. Fixtures, results, squad, news and contact." />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">⚽</div>
+        <div>
+          <div class="brand-name">Gasogi Unuited</div>
+          <div class="brand-tag">Official Club Website</div>
+        </div>
+      </div>
+
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">☰</button>
+
+      <nav class="primary-nav" id="primary-nav">
+        <a class="nav-link active" href="index.html" data-nav>Home</a>
+        <a class="nav-link" href="squad.html" data-nav>Squad</a>
+        <a class="nav-link" href="fixtures.html" data-nav>Fixtures & Results</a>
+        <a class="nav-link" href="news.html" data-nav>News</a>
+        <a class="nav-link" href="about.html" data-nav>About</a>
+        <a class="nav-link" href="contact.html" data-nav>Contact</a>
+      </nav>
+
+      <div class="header-cta">
+        <a class="btn btn-primary" href="fixtures.html">View Fixtures</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="pill">Welcome to Gasogi Unuited</p>
+          <h1>Play. Compete. Win together.</h1>
+          <p class="lead">Follow match days, squad updates and club news in one place.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="fixtures.html">Next Match</a>
+            <a class="btn btn-ghost" href="squad.html">See Squad</a>
+          </div>
+          <div class="hero-stats" role="list" aria-label="Club quick stats">
+            <div class="stat" role="listitem">
+              <div class="stat-num" id="statNext">—</div>
+              <div class="stat-label">Next fixture</div>
+            </div>
+            <div class="stat" role="listitem">
+              <div class="stat-num">24</div>
+              <div class="stat-label">Players in squad</div>
+            </div>
+            <div class="stat" role="listitem">
+              <div class="stat-num">100%</div>
+              <div class="stat-label">Fan energy</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-card" aria-label="Club highlight">
+          <div class="hero-card-top">
+            <div class="hero-card-badge">Highlights</div>
+            <div class="hero-card-tag" id="heroTag">Matchday</div>
+          </div>
+          <h2 class="hero-card-title" id="heroTitle">Community & Team Spirit</h2>
+          <p class="hero-card-text" id="heroText">New training week. Fresh tactics. Strong unity.</p>
+
+          <div class="hero-card-meter">
+            <div class="meter-row">
+              <span>Form</span>
+              <span id="formVal">72%</span>
+            </div>
+            <div class="meter">
+              <div class="meter-fill" id="formFill" style="width:72%"></div>
+            </div>
+          </div>
+
+          <div class="hero-card-actions">
+            <a class="btn btn-primary" href="news.html">Latest Updates</a>
+            <a class="btn btn-ghost" href="about.html">Club Profile</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Latest News</h2>
+          <div class="section-actions">
+            <a class="link" href="news.html">See all →</a>
+          </div>
+        </div>
+
+        <div class="grid news-grid" id="newsGrid">
+          <!-- injected by JS -->
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <h2>Upcoming Fixture</h2>
+          <div class="section-actions">
+            <a class="link" href="fixtures.html">Full schedule →</a>
+          </div>
+        </div>
+
+        <div class="fixture-card">
+          
+          <!-- Fan FAQ Dropdown -->
+          <div class="card" style="margin:0 0 14px;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:12px; flex-wrap:wrap;">
+              <div>
+                <div style="font-weight:950; font-size:1.05rem;">Fan Info</div>
+                <div class="note">Choose what you want to know — answers load automatically.</div>
+              </div>
+              <a class="btn btn-ghost" href="contact.html" style="text-decoration:none;">Ask Support</a>
+            </div>
+            <div style="margin-top:12px;">
+              <label class="note" for="faqSelectHome" style="display:block; margin-bottom:6px;">FAQ dropdown</label>
+              <div data-faq-wrapper data-faq-section="general">
+                <select data-faq-select id="faqSelectHome" style="width:100%;">
+                  <option value="">Choose an FAQ…</option>
+                </select>
+                <div data-faq-details></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="fixture-teams">
+            <div class="team">
+              <div class="team-badge" aria-hidden="true">🔵</div>
+              <div>
+                <div class="team-name">Gasogi Unuited</div>
+                <div class="team-meta" id="fixHomeMeta">Home</div>
+              </div>
+            </div>
+            <div class="vs" aria-hidden="true">VS</div>
+            <div class="team">
+              <div class="team-badge team-away" aria-hidden="true">⚪</div>
+              <div>
+                <div class="team-name" id="fixAwayTeam">Opponent FC</div>
+                <div class="team-meta" id="fixAwayMeta">Away</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="fixture-details">
+            <div class="detail"><span class="k">Competition</span><span class="v" id="fixComp">Premier League</span></div>
+            <div class="detail"><span class="k">Date</span><span class="v" id="fixDate">—</span></div>
+            <div class="detail"><span class="k">Kickoff</span><span class="v" id="fixTime">—</span></div>
+            <div class="detail"><span class="k">Venue</span><span class="v" id="fixVenue">—</span></div>
+          </div>
+
+          <div class="fixture-actions">
+            <a class="btn btn-primary" href="fixtures.html">Check Results</a>
+            <button class="btn btn-ghost" id="bookmarkBtn" type="button">Bookmark</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2>Meet the Squad</h2>
+          <div class="section-actions">
+            <a class="link" href="squad.html">View all →</a>
+          </div>
+        </div>
+
+        <div class="grid squad-grid" id="squadPreview">
+          <!-- injected by JS -->
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand">Gasogi Unuited</div>
+        <p class="footer-text">Built for fans — simple, fast and mobile-friendly.</p>
+      </div>
+
+      <div>
+        <div class="footer-title">Quick Links</div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="squad.html">Squad</a>
+          <a href="fixtures.html">Fixtures</a>
+          <a href="news.html">News</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-title">Social</div>
+        <div class="footer-social">
+          <a class="social" href="#" aria-label="Facebook">Facebook</a>
+          <a class="social" href="#" aria-label="Instagram">Instagram</a>
+          <a class="social" href="#" aria-label="X">X</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span>© <span id="year"></span> Gasogi Unuited</span>
+        <span class="muted">Privacy • Terms</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+</body>
+</html>
+

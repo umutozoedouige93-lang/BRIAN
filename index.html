@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WasteWise US — Waste Management</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <link rel="stylesheet" href="assets/waste.css" />
+  <meta name="description" content="WasteWise US — sort waste, view rules, plan pickups and report missed collection. (Demo UI)" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">♻️</div>
+        <div>
+          <div class="brand-name">WasteWise US</div>
+          <div class="brand-tag">Waste sorting assistant (demo)</div>
+        </div>
+      </div>
+
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">☰</button>
+
+      <nav class="primary-nav" id="primary-nav">
+        <a class="nav-link active" href="index.html" data-nav>Home</a>
+        <a class="nav-link" href="sort.html" data-nav>Sort Item</a>
+        <a class="nav-link" href="rules.html" data-nav>Rules</a>
+        <a class="nav-link" href="schedule.html" data-nav>Schedule</a>
+        <a class="nav-link" href="report.html" data-nav>Report</a>
+        <a class="nav-link" href="faq.html" data-nav>FAQ</a>
+      </nav>
+
+      <div class="header-cta">
+        <a class="btn btn-primary" href="sort.html">Start Sorting</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page-head waste-hero">
+    <div class="container">
+      <div class="breadcrumb">Waste management</div>
+      <h1 style="margin:0 0 10px;">Sort. Prep. Dispose.</h1>
+      <p class="muted" style="margin:0; font-weight:750;">A fast US-style waste guidance assistant (frontend demo). Always verify your city/hauler rules.</p>
+
+      <section class="waste-grid" style="margin-top:16px;">
+        <div class="waste-card">
+          <div style="font-weight:950; font-size:1.15rem; margin-bottom:8px;">Quick actions</div>
+          <div class="note" style="margin-bottom:12px; color:rgba(255,255,255,.72); font-weight:750; line-height:1.7;">
+            Use the assistant to get a suggested stream and prep steps.
+          </div>
+
+          <div class="filters" style="margin:0;">
+            <a class="btn btn-primary" href="sort.html">Sort an item</a>
+            <a class="btn btn-ghost" href="rules.html">Browse rules</a>
+            <a class="btn btn-ghost" href="schedule.html">Plan pickup</a>
+            <a class="btn btn-ghost" href="report.html">Report missed pickup</a>
+          </div>
+
+          <div class="waste-kpis">
+            <div class="waste-kpi">
+              <b>Fast</b>
+              <span>Keyword-based lookup</span>
+            </div>
+            <div class="waste-kpi">
+              <b>Mobile</b>
+              <span>Clean layout on phones</span>
+            </div>
+            <div class="waste-kpi">
+              <b>Local</b>
+              <span>Report saved in your browser</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="waste-card">
+          <div style="font-weight:950; font-size:1.15rem; margin-bottom:10px;">Try these examples</div>
+          <div class="waste-chip-row" aria-label="Example items">
+            <button class="waste-chip" type="button" data-example="plastic bottle">plastic bottle</button>
+            <button class="waste-chip" type="button" data-example="aluminum can">aluminum can</button>
+            <button class="waste-chip" type="button" data-example="cardboard box">cardboard box</button>
+            <button class="waste-chip" type="button" data-example="batteries">batteries</button>
+            <button class="waste-chip" type="button" data-example="yard waste">yard waste</button>
+            <button class="waste-chip" type="button" data-example="electronics">electronics</button>
+          </div>
+          <div class="note" style="margin-top:6px; color:rgba(255,255,255,.72); font-weight:750; line-height:1.7;">
+            Click an example to prefill the sorter.
+          </div>
+        </aside>
+      </section>
+
+      <section style="margin-top:16px;">
+        <div class="card">
+          <div style="font-weight:950; font-size:1.05rem; margin-bottom:6px;">Safety note</div>
+          <p class="muted" style="margin:0; font-weight:750; line-height:1.7;">
+            This site provides general guidance only. For sharps, propane tanks, and chemicals, follow your local hazardous waste program.
+          </p>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand">WasteWise US</div>
+        <p class="footer-text">Simple, fast, mobile-friendly waste guidance. Demo UI.</p>
+      </div>
+      <div>
+        <div class="footer-title">Quick Links</div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="sort.html">Sort</a>
+          <a href="rules.html">Rules</a>
+          <a href="schedule.html">Schedule</a>
+          <a href="report.html">Report</a>
+          <a href="faq.html">FAQ</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-title">Info</div>
+        <div class="footer-text" style="margin:0; font-weight:750;">Check local acceptance lists for exact rules.</div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span>© <span id="year"></span> WasteWise US</span>
+        <span class="muted">Privacy • Terms</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/app-waste.js"></script>
+  <script>
+    (function(){
+      const chips = document.querySelectorAll('[data-example]');
+      const nav = document.querySelector('a[href="sort.html"]');
+      chips.forEach(b => {
+        b.addEventListener('click', () => {
+          try { sessionStorage.setItem('waste99_example_q', b.getAttribute('data-example')); } catch {}
+          window.location.href = 'sort.html';
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
+

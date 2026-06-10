@@ -1,0 +1,43 @@
+{
+  "general": [
+    {
+      "q": "Is this the official rule for every city?",
+      "a": "No. This is an informational demo based on common US municipal patterns. Always confirm with your local hauler or city ‘what goes where’ tool."
+    },
+    {
+      "q": "How does the sorting assistant work?",
+      "a": "It matches keywords from what you type to guidance entries, then shows a suggested disposal method and prep steps."
+    },
+    {
+      "q": "What if I’m not sure about an item?",
+      "a": "Use the ‘When unsure’ guidance shown by the assistant, and confirm with your local program."
+    }
+  ],
+  "schedule": [
+    {
+      "q": "Can I get the exact pickup dates?",
+      "a": "This schedule page uses demo data for the UI. In a real app you would integrate your city/hauler schedule."
+    },
+    {
+      "q": "What should I do the night before pickup?",
+      "a": "Follow your local guidelines for set-out times and bin placement. Keep items dry/clean when required."
+    }
+  ],
+  "sorting": [
+    {
+      "q": "Do I need to rinse containers before recycling?",
+      "a": "Most curbside programs expect clean and empty containers. Quick rinse and drain is typically recommended to reduce contamination."
+    },
+    {
+      "q": "Can I put plastic bags in recycling?",
+      "a": "Often no. Many programs treat plastic film separately. If the assistant says ‘plastic film’, use the appropriate collection method."
+    }
+  ],
+  "report": [
+    {
+      "q": "Where do my ‘missed pickup’ reports go?",
+      "a": "To localStorage only (frontend demo). In a real app they would be sent to your city/hauler."
+    }
+  ]
+}
+

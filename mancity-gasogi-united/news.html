@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>News | Gasogi Unuited</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <meta name="description" content="Gasogi Unuited club news and updates." />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">⚽</div>
+        <div>
+          <div class="brand-name">Gasogi Unuited</div>
+          <div class="brand-tag">Official Club Website</div>
+        </div>
+      </div>
+
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">☰</button>
+
+      <nav class="primary-nav" id="primary-nav">
+        <a class="nav-link" href="index.html" data-nav>Home</a>
+        <a class="nav-link" href="squad.html" data-nav>Squad</a>
+        <a class="nav-link" href="fixtures.html" data-nav>Fixtures & Results</a>
+        <a class="nav-link active" href="news.html" data-nav>News</a>
+        <a class="nav-link" href="about.html" data-nav>About</a>
+        <a class="nav-link" href="contact.html" data-nav>Contact</a>
+      </nav>
+
+      <div class="header-cta">
+        <a class="btn btn-primary" href="fixtures.html">View Fixtures</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page-head">
+    <div class="container">
+      <div class="breadcrumb">News</div>
+      <h1 style="margin:0 0 8px;">Latest Updates</h1>
+      <p class="muted" style="margin:0; font-weight:750;">Scroll for club news and announcements.</p>
+
+      <section class="section" style="padding:14px 0 10px;">
+        <div class="grid news-grid" id="newsGrid"></div>
+      </section>
+
+      <section style="padding:10px 0 26px;">
+        <div class="card" style="margin-bottom:14px;">
+          <div style="font-weight:950; font-size:1.05rem; margin-bottom:6px;">Club Announcements FAQ</div>
+          <div class="note">Get quick info about updates and bookings.</div>
+          <div style="margin-top:12px;">
+            <div data-faq-wrapper data-faq-section="tickets">
+              <select data-faq-select id="faqSelectNews" style="width:100%;">
+                <option value="">Choose an FAQ…</option>
+              </select>
+              <div data-faq-details></div>
+            </div>
+          </div>
+        </div>
+        <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;">
+
+          <div>
+            <div style="font-weight:950;">Load more news</div>
+            <div class="note">(demo content) — click to append more articles.</div>
+          </div>
+          <button class="btn btn-primary" id="loadMoreBtn" type="button">Load More</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand">Gasogi Unuited</div>
+        <p class="footer-text">Built for fans — simple, fast and mobile-friendly.</p>
+      </div>
+
+      <div>
+        <div class="footer-title">Quick Links</div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="squad.html">Squad</a>
+          <a href="fixtures.html">Fixtures</a>
+          <a href="news.html">News</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-title">Social</div>
+        <div class="footer-social">
+          <a class="social" href="#" aria-label="Facebook">Facebook</a>
+          <a class="social" href="#" aria-label="Instagram">Instagram</a>
+          <a class="social" href="#" aria-label="X">X</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span>© <span id="year"></span> Gasogi Unuited</span>
+        <span class="muted">Privacy • Terms</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+  <script>
+    (function () {
+      const year = document.getElementById('year');
+      if (year) year.textContent = String(new Date().getFullYear());
+
+      const allNews = [
+        { title: 'Training focus: pressing & quick transitions', meta: 'Updated 2 hours ago', body: 'Players sharpen the first-30-seconds approach with fast build-ups and disciplined recovery.' },
+        { title: 'Matchday spirit: community fan session', meta: 'Updated yesterday', body: 'A friendly meet-up before kickoff — songs, chants and supporter photography.' },
+        { title: 'New signing (announcement soon)', meta: 'Updated 3 days ago', body: 'Stay tuned for the next squad boost. Follow for official confirmation and jersey reveal.' },
+        { title: 'Tactical review: compact defense success', meta: 'Updated 1 week ago', body: 'Coaching team highlights improved shape, reduced chances conceded and better duels won.' },
+        { title: 'Academy pathway: weekend trials', meta: 'Updated 2 weeks ago', body: 'Open trials for youth players — bring boots and arrive early for registration.' },
+        { title: 'Club values: unity, discipline, ambition', meta: 'Updated 1 month ago', body: 'Gasogi Unuited keeps building from the same foundation — together, every match.' },
+        { title: 'Behind the scenes: matchday logistics', meta: 'Updated 6 weeks ago', body: 'A quick look at how the team travels, prepares and recovers for peak performance.' },
+        { title: 'Captain’s message: stay fearless', meta: 'Updated 2 months ago', body: 'When the pressure arrives, our unity drives belief — play your role, trust the plan.' },
+        { title: 'Women & youth update: new training sessions', meta: 'Updated 3 months ago', body: 'More sessions scheduled for development squads — community-first football.' }
+      ];
+
+      let pageSize = 6;
+      let rendered = 0;
+
+      const grid = document.getElementById('newsGrid');
+      const btn = document.getElementById('loadMoreBtn');
+
+      function escapeHtml(str) {
+        return String(str)
+          .replaceAll('&', '&amp;')
+          .replaceAll('<', '<')
+          .replaceAll('>', '>')
+          .replaceAll('"', '"')
+          .replaceAll("'", '&#039;');
+      }
+
+      function renderMore() {
+        if (!grid) return;
+        const slice = allNews.slice(rendered, rendered + pageSize);
+        rendered += slice.length;
+
+        const html = slice.map(n => `
+          <article class="news-card">
+            <h3>${escapeHtml(n.title)}</h3>
+            <div class="news-meta">${escapeHtml(n.meta)}</div>
+            <p>${escapeHtml(n.body)}</p>
+            <a class="news-read link" href="#" onclick="return false;">Read more →</a>
+          </article>
+        `).join('');
+
+        grid.insertAdjacentHTML('beforeend', html);
+
+        if (rendered >= allNews.length) {
+          btn && (btn.disabled = true);
+          if (btn) btn.textContent = 'All news loaded';
+        }
+      }
+
+      if (grid) {
+        renderMore();
+      }
+
+      if (btn) btn.addEventListener('click', renderMore);
+    })();
+  </script>
+</body>
+</html>
+

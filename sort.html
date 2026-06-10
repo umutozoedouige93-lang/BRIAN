@@ -1,0 +1,141 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WasteWise US — Sort Item</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <link rel="stylesheet" href="assets/waste.css" />
+  <meta name="description" content="Sort an item into disposal guidance. (Demo UI)" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">🔎</div>
+        <div>
+          <div class="brand-name">WasteWise US</div>
+          <div class="brand-tag">Waste sorting assistant</div>
+        </div>
+      </div>
+
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">☰</button>
+
+      <nav class="primary-nav" id="primary-nav">
+        <a class="nav-link" href="index.html" data-nav>Home</a>
+        <a class="nav-link active" href="sort.html" data-nav>Sort Item</a>
+        <a class="nav-link" href="rules.html" data-nav>Rules</a>
+        <a class="nav-link" href="schedule.html" data-nav>Schedule</a>
+        <a class="nav-link" href="report.html" data-nav>Report</a>
+        <a class="nav-link" href="faq.html" data-nav>FAQ</a>
+      </nav>
+
+      <div class="header-cta">
+        <a class="btn btn-primary" href="schedule.html">Plan pickup</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page-head">
+    <div class="container">
+      <div class="breadcrumb">Sort Item</div>
+      <h1 style="margin:0 0 8px;">What are you throwing away?</h1>
+      <p class="muted" style="margin:0; font-weight:750;">Type an item (e.g., “plastic bottle”, “cardboard”, “batteries”).</p>
+
+      <section class="page-section" style="padding-top:16px;">
+        <div class="waste-card">
+          <div class="waste-input-row">
+            <div class="field">
+              <label class="note" for="itemInput" style="display:block; margin-bottom:6px;">Item name</label>
+              <input id="itemInput" type="text" placeholder="e.g., plastic bottle" style="width:100%;" />
+            </div>
+            <div style="display:flex; gap:12px; flex-wrap:wrap; align-items:center;">
+              <button id="sortBtn" class="btn btn-primary" type="button">Get guidance</button>
+            </div>
+          </div>
+
+          <div class="waste-chip-row" style="margin-top:14px;">
+            <button class="waste-chip" type="button" id="chipAll" style="border-color:rgba(255,255,255,.20);">All</button>
+            <button class="waste-chip" type="button" data-chipcat="recycling">Recycling</button>
+            <button class="waste-chip" type="button" data-chipcat="trash">Trash</button>
+            <button class="waste-chip" type="button" data-chipcat="compost">Compost</button>
+            <button class="waste-chip" type="button" data-chipcat="hazardous">Hazardous</button>
+            <button class="waste-chip" type="button" data-chipcat="e-waste">E-Waste</button>
+            <button class="waste-chip" type="button" data-chipcat="yard-waste">Yard Waste</button>
+          </div>
+
+          <div class="waste-results" id="guidanceOutput" aria-live="polite"></div>
+
+          <div class="note" style="margin-top:14px; color:rgba(255,255,255,.72); font-weight:750; line-height:1.7;">
+            Tip: If your item is food-soiled or greasy, it may not qualify for recycling in many programs.
+          </div>
+        </div>
+
+        <div style="margin-top:16px;">
+          <div class="card">
+            <div style="font-weight:950; font-size:1.05rem; margin-bottom:6px;">Sorting FAQ</div>
+            <div class="note">Choose an FAQ to learn more.</div>
+            <div style="margin-top:12px;">
+              <div data-faq-wrapper data-faq-section="sorting">
+                <select data-faq-select style="width:100%;">
+                  <option value="">Choose an FAQ…</option>
+                </select>
+                <div data-faq-details></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand">WasteWise US</div>
+        <p class="footer-text">Demo guidance — verify locally.</p>
+      </div>
+      <div>
+        <div class="footer-title">Quick Links</div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="sort.html">Sort</a>
+          <a href="rules.html">Rules</a>
+          <a href="schedule.html">Schedule</a>
+          <a href="report.html">Report</a>
+          <a href="faq.html">FAQ</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-title">Year</div>
+        <div class="footer-text" style="margin:0; font-weight:750;">Updated automatically.</div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span>© <span id="year"></span> WasteWise US</span>
+        <span class="muted">Privacy • Terms</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/app-waste.js"></script>
+  <script>
+    (function(){
+      try {
+        const ex = sessionStorage.getItem('waste99_example_q');
+        if (ex) {
+          const input = document.getElementById('itemInput');
+          if (input) input.value = ex;
+          sessionStorage.removeItem('waste99_example_q');
+        }
+      } catch {}
+    })();
+  </script>
+</body>
+</html>
+

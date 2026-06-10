@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WasteWise US — Rules</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <link rel="stylesheet" href="assets/waste.css" />
+  <meta name="description" content="Browse waste rules by category. (Demo UI)" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">📚</div>
+        <div>
+          <div class="brand-name">WasteWise US</div>
+          <div class="brand-tag">Recycling & disposal rules</div>
+        </div>
+      </div>
+
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">☰</button>
+
+      <nav class="primary-nav" id="primary-nav">
+        <a class="nav-link" href="index.html" data-nav>Home</a>
+        <a class="nav-link" href="sort.html" data-nav>Sort Item</a>
+        <a class="nav-link active" href="rules.html" data-nav>Rules</a>
+        <a class="nav-link" href="schedule.html" data-nav>Schedule</a>
+        <a class="nav-link" href="report.html" data-nav>Report</a>
+        <a class="nav-link" href="faq.html" data-nav>FAQ</a>
+      </nav>
+
+      <div class="header-cta">
+        <a class="btn btn-primary" href="sort.html">Sort now</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page-head">
+    <div class="container">
+      <div class="breadcrumb">Rules</div>
+      <h1 style="margin:0 0 8px;">Category rules (demo)</h1>
+      <p class="muted" style="margin:0; font-weight:750;">Select a category to view guidance summaries.</p>
+
+      <section class="page-section" style="padding-top:16px;">
+        <div class="waste-card">
+          <div class="filters" style="margin:0 0 10px;">
+            <label class="note" for="categorySelect" style="margin-right:6px;">Category</label>
+            <select id="categorySelect">
+              <option value="all">All categories</option>
+            </select>
+          </div>
+
+          <div id="rulesHost" class="waste-results" aria-live="polite"></div>
+        </div>
+
+        <div style="margin-top:16px;">
+          <div class="card">
+            <div style="font-weight:950; font-size:1.05rem; margin-bottom:6px;">General FAQ</div>
+            <div class="note">Choose questions to learn more.</div>
+            <div style="margin-top:12px;">
+              <div data-faq-wrapper data-faq-section="general">
+                <select data-faq-select style="width:100%;">
+                  <option value="">Choose an FAQ…</option>
+                </select>
+                <div data-faq-details></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand">WasteWise US</div>
+        <p class="footer-text">Demo UI with keyword-based guidance.</p>
+      </div>
+      <div>
+        <div class="footer-title">Quick Links</div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="sort.html">Sort</a>
+          <a href="rules.html">Rules</a>
+          <a href="schedule.html">Schedule</a>
+          <a href="report.html">Report</a>
+          <a href="faq.html">FAQ</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-title">Note</div>
+        <div class="footer-text" style="margin:0; font-weight:750;">Exact rules vary by municipality.</div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span>© <span id="year"></span> WasteWise US</span>
+        <span class="muted">Privacy • Terms</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/app-waste.js"></script>
+</body>
+</html>
+

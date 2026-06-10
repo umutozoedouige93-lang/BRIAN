@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WasteWise US — Report</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <link rel="stylesheet" href="assets/waste.css" />
+  <meta name="description" content="Report missed pickup (demo, stored locally)." />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">🚚</div>
+        <div>
+          <div class="brand-name">WasteWise US</div>
+          <div class="brand-tag">Missed pickup reports</div>
+        </div>
+      </div>
+
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">☰</button>
+
+      <nav class="primary-nav" id="primary-nav">
+        <a class="nav-link" href="index.html" data-nav>Home</a>
+        <a class="nav-link" href="sort.html" data-nav>Sort Item</a>
+        <a class="nav-link" href="rules.html" data-nav>Rules</a>
+        <a class="nav-link" href="schedule.html" data-nav>Schedule</a>
+        <a class="nav-link active" href="report.html" data-nav>Report</a>
+        <a class="nav-link" href="faq.html" data-nav>FAQ</a>
+      </nav>
+
+      <div class="header-cta">
+        <a class="btn btn-primary" href="schedule.html">View schedule</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page-head">
+    <div class="container">
+      <div class="breadcrumb">Report</div>
+      <h1 style="margin:0 0 8px;">Report a missed pickup (demo)</h1>
+      <p class="muted" style="margin:0; font-weight:750;">This stores submissions in your browser only.</p>
+
+      <section class="page-section" style="padding-top:16px;">
+        <div class="waste-card">
+          <form class="form" id="reportForm" novalidate>
+            <div class="form-grid">
+              <div>
+                <label for="zip2">ZIP code</label>
+                <input id="zip2" type="text" placeholder="e.g., 12345" required />
+              </div>
+              <div>
+                <label for="binType">Bin type</label>
+                <select id="binType" required>
+                  <option value="">Choose…</option>
+                  <option value="trash">Trash</option>
+                  <option value="recycling">Recycling</option>
+                  <option value="compost">Compost</option>
+                  <option value="yard-waste">Yard waste</option>
+                </select>
+              </div>
+              <div class="full">
+                <label for="notes">Notes</label>
+                <textarea id="notes" class="textarea" placeholder="Describe what happened (e.g., bins were out, pickup missed, etc.)" required></textarea>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button class="btn btn-primary" type="submit">Save report</button>
+              <span class="note">Frontend demo: no backend submission.</span>
+            </div>
+
+            <div id="reportErr" class="alert" style="display:none; margin-top:12px; border-color:rgba(239,68,68,.35); background:rgba(239,68,68,.12); color:#fecaca;"></div>
+            <div id="reportToast" class="alert" style="display:none; margin-top:12px;"></div>
+          </form>
+
+          <div id="reportList" class="waste-results" style="margin-top:16px;"></div>
+        </div>
+
+        <div style="margin-top:16px;">
+          <div class="card">
+            <div style="font-weight:950; font-size:1.05rem; margin-bottom:6px;">Report FAQ</div>
+            <div class="note">Choose questions to learn more.</div>
+            <div style="margin-top:12px;">
+              <div data-faq-wrapper data-faq-section="report">
+                <select data-faq-select style="width:100%;">
+                  <option value="">Choose an FAQ…</option>
+                </select>
+                <div data-faq-details></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand">WasteWise US</div>
+        <p class="footer-text">Demo reports saved locally.</p>
+      </div>
+      <div>
+        <div class="footer-title">Quick Links</div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="sort.html">Sort</a>
+          <a href="rules.html">Rules</a>
+          <a href="schedule.html">Schedule</a>
+          <a href="report.html">Report</a>
+          <a href="faq.html">FAQ</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-title">Note</div>
+        <div class="footer-text" style="margin:0; font-weight:750;">In production, submit to your city/hauler.</div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span>© <span id="year"></span> WasteWise US</span>
+        <span class="muted">Privacy • Terms</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/app-waste.js"></script>
+</body>
+</html>
+

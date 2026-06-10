@@ -1,0 +1,166 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Contact | Gasogi Unuited</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <meta name="description" content="Contact Gasogi Unuited — send messages and fan requests." />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">⚽</div>
+        <div>
+          <div class="brand-name">Gasogi Unuited</div>
+          <div class="brand-tag">Official Club Website</div>
+        </div>
+      </div>
+
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">☰</button>
+
+      <nav class="primary-nav" id="primary-nav">
+        <a class="nav-link" href="index.html" data-nav>Home</a>
+        <a class="nav-link" href="squad.html" data-nav>Squad</a>
+        <a class="nav-link" href="fixtures.html" data-nav>Fixtures & Results</a>
+        <a class="nav-link" href="news.html" data-nav>News</a>
+        <a class="nav-link" href="about.html" data-nav>About</a>
+        <a class="nav-link active" href="contact.html" data-nav>Contact</a>
+      </nav>
+
+      <div class="header-cta">
+        <a class="btn btn-primary" href="fixtures.html">View Fixtures</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page-head">
+    <div class="container">
+      <div class="breadcrumb">Contact</div>
+      <h1 style="margin:0 0 8px;">Send a Message</h1>
+      <p class="muted" style="margin:0; font-weight:750;">For sponsorships, trials, media and fan requests.</p>
+
+      <section class="page-section">
+        <form class="form" id="contactForm" novalidate>
+          <div class="form-grid">
+            <div>
+              <label for="name">Full name</label>
+              <input id="name" type="text" placeholder="Your name" required />
+            </div>
+            <div>
+              <label for="email">Email</label>
+              <input id="email" type="email" placeholder="name@example.com" required />
+            </div>
+            <div class="full">
+              <label for="topic">Topic</label>
+              <select id="topic" required>
+                <option value="">Select…</option>
+                <option value="Ticket Sponsorship">Ticket Sponsorship</option>
+                <option value="Sponsorship">Sponsorship (general)</option>
+                <option value="Trials">Trials</option>
+                <option value="Media">Media</option>
+                <option value="Supporters">Supporters</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="full">
+              <label for="message">Message</label>
+              <textarea id="message" class="textarea" placeholder="Write your message..." required></textarea>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">Send Message</button>
+            <a class="btn btn-ghost" href="sponsorship.html">Book ticket sponsorship</a>
+            <span class="note">This form is a frontend demo (no backend).</span>
+
+          </div>
+
+          <div id="formAlert" class="alert" style="display:none;" role="status"></div>
+        </form>
+
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand">Gasogi Unuited</div>
+        <p class="footer-text">Built for fans — simple, fast and mobile-friendly.</p>
+      </div>
+
+      <div>
+        <div class="footer-title">Quick Links</div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="squad.html">Squad</a>
+          <a href="fixtures.html">Fixtures</a>
+          <a href="news.html">News</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-title">Social</div>
+        <div class="footer-social">
+          <a class="social" href="#" aria-label="Facebook">Facebook</a>
+          <a class="social" href="#" aria-label="Instagram">Instagram</a>
+          <a class="social" href="#" aria-label="X">X</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span>© <span id="year"></span> Gasogi Unuited</span>
+        <span class="muted">Privacy • Terms</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+  <script>
+    (function () {
+      const year = document.getElementById('year');
+      if (year) year.textContent = String(new Date().getFullYear());
+
+      const form = document.getElementById('contactForm');
+      const alertBox = document.getElementById('formAlert');
+
+      function show(msg) {
+        alertBox.style.display = 'block';
+        alertBox.textContent = msg;
+      }
+
+      if (!form) return;
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const name = document.getElementById('name');
+        const email = document.getElementById('email');
+        const topic = document.getElementById('topic');
+        const message = document.getElementById('message');
+
+        const problems = [];
+        if (!name.value.trim()) problems.push('Please enter your full name.');
+        if (!email.value.trim() || !/^\S+@\S+\.\S+$/.test(email.value)) problems.push('Please enter a valid email.');
+        if (!topic.value) problems.push('Please choose a topic.');
+        if (!message.value.trim() || message.value.trim().length < 10) problems.push('Message must be at least 10 characters.');
+
+        if (problems.length) {
+          show('⚠️ ' + problems[0]);
+          return;
+        }
+
+        show('✅ Message ready! (Demo) — In a real site this would be sent to the club inbox.');
+        form.reset();
+      });
+    })();
+  </script>
+</body>
+</html>
+

@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Fixtures | Gasogi Unuited</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <meta name="description" content="Gasogi Unuited fixtures and results table." />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">⚽</div>
+        <div>
+          <div class="brand-name">Gasogi Unuited</div>
+          <div class="brand-tag">Official Club Website</div>
+        </div>
+      </div>
+
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">☰</button>
+
+      <nav class="primary-nav" id="primary-nav">
+        <a class="nav-link" href="index.html" data-nav>Home</a>
+        <a class="nav-link" href="squad.html" data-nav>Squad</a>
+        <a class="nav-link active" href="fixtures.html" data-nav>Fixtures & Results</a>
+        <a class="nav-link" href="news.html" data-nav>News</a>
+        <a class="nav-link" href="about.html" data-nav>About</a>
+        <a class="nav-link" href="contact.html" data-nav>Contact</a>
+      </nav>
+
+      <div class="header-cta">
+        <a class="btn btn-primary" href="fixtures.html">View Fixtures</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page-head">
+    <div class="container">
+      <div class="breadcrumb">Fixtures & Results</div>
+      <h1 style="margin:0 0 8px;">Match Schedule</h1>
+      <p class="muted" style="margin:0; font-weight:750;">Filter by competition and check latest results.</p>
+
+      <div class="filters" aria-label="Fixture filters">
+        <label class="note" for="compFilter" style="margin-right:6px;">Competition</label>
+        <select id="compFilter">
+          <option value="all">All</option>
+          <option value="Premier League">Premier League</option>
+          <option value="Cup">Cup</option>
+          <option value="Friendly">Friendly</option>
+        </select>
+
+        <label class="note" for="statusFilter" style="margin-right:6px;">Type</label>
+        <select id="statusFilter">
+          <option value="all">All</option>
+          <option value="upcoming">Upcoming</option>
+          <option value="result">Results</option>
+        </select>
+      </div>
+
+      <section class="page-section">
+        <!-- Fan FAQ Dropdown -->
+        <div class="card" style="margin-bottom:14px;">
+          <div style="font-weight:950; font-size:1.05rem; margin-bottom:6px;">Matchday FAQ</div>
+          <div class="note">Find answers about fixtures and results.</div>
+          <div style="margin-top:12px;">
+            <div data-faq-wrapper data-faq-section="matchday">
+              <select data-faq-select id="faqSelectFixtures" style="width:100%;">
+                <option value="">Choose an FAQ…</option>
+              </select>
+              <div data-faq-details></div>
+            </div>
+          </div>
+        </div>
+
+        <table class="table" aria-label="Fixtures table">
+
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Competition</th>
+              <th>Opponent</th>
+              <th>Venue</th>
+              <th>Status</th>
+              <th>Score</th>
+            </tr>
+          </thead>
+          <tbody id="fixturesTbody"></tbody>
+        </table>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand">Gasogi Unuited</div>
+        <p class="footer-text">Built for fans — match day vibes, squad updates and results.</p>
+      </div>
+
+      <div>
+        <div class="footer-title">Quick Links</div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="squad.html">Squad</a>
+          <a href="fixtures.html">Fixtures</a>
+          <a href="news.html">News</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-title">Social</div>
+        <div class="footer-social">
+          <a class="social" href="#" aria-label="Facebook">Facebook</a>
+          <a class="social" href="#" aria-label="Instagram">Instagram</a>
+          <a class="social" href="#" aria-label="X">X</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span>© <span id="year"></span> Gasogi Unuited</span>
+        <span class="muted">Privacy • Terms</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+  <script>
+    (function () {
+      const fixtures = [
+        { date: 'Sun, 14 Jun 2026', comp: 'Premier League', home: true, venue: 'Gasogi Stadium', opp: 'Opponent FC', type: 'upcoming', status: 'Kickoff soon', score: '—' },
+        { date: 'Sat, 06 Jun 2026', comp: 'Premier League', home: false, venue: 'City Park', opp: 'Roadside Rovers', type: 'result', status: 'Finished', score: '2 - 1' },
+        { date: 'Wed, 27 May 2026', comp: 'Cup', home: true, venue: 'Gasogi Stadium', opp: 'Harbor United', type: 'result', status: 'Finished', score: '1 - 1 (AET)' },
+        { date: 'Sat, 23 May 2026', comp: 'Friendly', home: false, venue: 'West Arena', opp: 'Lakeside', type: 'result', status: 'Finished', score: '3 - 0' },
+        { date: 'Sun, 17 May 2026', comp: 'Premier League', home: true, venue: 'Gasogi Stadium', opp: 'Greenfield Town', type: 'result', status: 'Finished', score: '0 - 0' },
+        { date: 'Thu, 07 May 2026', comp: 'Cup', home: false, venue: 'East Stadium', opp: 'Kings Court', type: 'result', status: 'Finished', score: '2 - 2 (pens 4-3)' }
+      ];
+
+      const tbody = document.getElementById('fixturesTbody');
+      const compFilter = document.getElementById('compFilter');
+      const statusFilter = document.getElementById('statusFilter');
+      const year = document.getElementById('year');
+      if (year) year.textContent = String(new Date().getFullYear());
+
+      function escapeHtml(str) {
+        return String(str)
+          .replaceAll('&', '&amp;')
+          .replaceAll('<', '<')
+          .replaceAll('>', '>')
+          .replaceAll('"', '"')
+          .replaceAll("'", '&#039;');
+      }
+
+      function render() {
+        if (!tbody) return;
+        const comp = compFilter ? compFilter.value : 'all';
+        const st = statusFilter ? statusFilter.value : 'all';
+
+        const filtered = fixtures.filter(f => {
+          const matchComp = comp === 'all' || f.comp === comp;
+          const matchType = st === 'all' || f.type === st;
+          return matchComp && matchType;
+        });
+
+        tbody.innerHTML = filtered.map(f => `
+          <tr>
+            <td>${escapeHtml(f.date)}</td>
+            <td>${escapeHtml(f.comp)}</td>
+            <td>${escapeHtml(f.opp)}</td>
+            <td>${escapeHtml(f.venue)}</td>
+            <td>${escapeHtml(f.status)}</td>
+            <td style="font-weight:950;">${escapeHtml(f.score)}</td>
+          </tr>
+        `).join('');
+
+        if (filtered.length === 0) {
+          tbody.innerHTML = `<tr><td colspan="6" style="padding:18px; text-align:center; color:rgba(255,255,255,.78);">No matches found.</td></tr>`;
+        }
+      }
+
+      if (compFilter) compFilter.addEventListener('change', render);
+      if (statusFilter) statusFilter.addEventListener('change', render);
+      render();
+    })();
+  </script>
+</body>
+</html>
+

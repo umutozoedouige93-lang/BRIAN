@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ticket Sponsorship | Gasogi Unuited</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <meta name="description" content="Book ticket sponsorship for Gasogi Unuited — choose match, package and details." />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">⚽</div>
+        <div>
+          <div class="brand-name">Gasogi Unuited</div>
+          <div class="brand-tag">Ticket Sponsorship Booking</div>
+        </div>
+      </div>
+
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">☰</button>
+
+      <nav class="primary-nav" id="primary-nav">
+        <a class="nav-link" href="index.html" data-nav>Home</a>
+        <a class="nav-link" href="squad.html" data-nav>Squad</a>
+        <a class="nav-link" href="fixtures.html" data-nav>Fixtures & Results</a>
+        <a class="nav-link" href="news.html" data-nav>News</a>
+        <a class="nav-link" href="about.html" data-nav>About</a>
+        <a class="nav-link" href="contact.html" data-nav>Contact</a>
+        <a class="nav-link active" href="sponsorship.html" data-nav>Ticket Sponsorship</a>
+      </nav>
+
+      <div class="header-cta">
+        <a class="btn btn-primary" href="sponsorship.html">Book Sponsorship</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page-head">
+    <div class="container">
+      <div class="breadcrumb">Ticket Sponsorship</div>
+      <h1 style="margin:0 0 8px;">Book to sponsor a match ticket</h1>
+      <p class="muted" style="margin:0; font-weight:750;">Choose a match, pick a package and submit your details. (Frontend demo — no backend)</p>
+
+      <section class="page-section">
+        <form class="form" id="sponsorForm" novalidate>
+          <div class="form-grid">
+            <div>
+              <label for="fullName">Full name</label>
+              <input id="fullName" type="text" placeholder="Your name" required />
+            </div>
+
+            <div>
+              <label for="phone">Phone</label>
+              <input id="phone" type="tel" placeholder="e.g. +250 7xx xxx xxx" required />
+            </div>
+
+            <div class="full">
+              <label for="email2">Email</label>
+              <input id="email2" type="email" placeholder="name@example.com" required />
+            </div>
+
+            <div class="full">
+              <label for="match">Match to sponsor</label>
+              <select id="match" required>
+                <option value="" selected disabled>Select match…</option>
+                <option value="Sun, 14 Jun 2026 — vs Opponent FC (Home)">Sun, 14 Jun 2026 — vs Opponent FC (Home)</option>
+                <option value="Sat, 06 Jun 2026 — vs Roadside Rovers (Away)">Sat, 06 Jun 2026 — vs Roadside Rovers (Away)</option>
+                <option value="Wed, 27 May 2026 — vs Harbor United (Home)">Wed, 27 May 2026 — vs Harbor United (Home)</option>
+                <option value="Sat, 23 May 2026 — vs Lakeside (Away)">Sat, 23 May 2026 — vs Lakeside (Away)</option>
+              </select>
+            </div>
+
+            <div class="full">
+              <label for="package">Sponsorship package</label>
+              <select id="package" required>
+                <option value="" selected disabled>Select package…</option>
+                <option value="Starter" data-price="5000">Starter — ₨ 5,000 (Fan shout-out)</option>
+                <option value="Official" data-price="15000">Official — ₨ 15,000 (Name on banner + shout-out)</option>
+                <option value="Platinum" data-price="35000">Platinum — ₨ 35,000 (Banner + VIP seating priority)</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="supporters">No. of tickets (for your sponsorship)</label>
+              <input id="supporters" type="number" min="1" max="10" value="2" required />
+            </div>
+
+            <div>
+              <label for="budget">Amount (RWF)</label>
+              <input id="budget" type="number" min="0" step="100" placeholder="Auto-fills from package" required />
+            </div>
+
+            <div class="full">
+              <label for="message2">Message / Company name (optional)</label>
+              <textarea id="message2" class="textarea" placeholder="Write how you want your name shown..." style="min-height:110px;"></textarea>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit">Book Sponsorship</button>
+            <span class="note">After submit, you’ll get a confirmation message.</span>
+          </div>
+
+          <div id="sponsorAlert" class="alert" style="display:none;" role="status"></div>
+        </form>
+
+        <div style="margin-top:18px;" class="card">
+          <h2 style="margin:0 0 10px; font-size:1.1rem; font-weight:950;">How it works</h2>
+          <p class="muted" style="margin:0; line-height:1.75; font-weight:750;">
+            1) Select a match and package.
+            <br/>2) Confirm your contact details.
+            <br/>3) Submit to receive a booking reference.
+            <br/>4) Admin team reviews and contacts you (demo behavior in this version).
+          </p>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand">Gasogi Unuited</div>
+        <p class="footer-text">Built for fans — book sponsorships and support matchday.</p>
+      </div>
+
+      <div>
+        <div class="footer-title">Quick Links</div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="squad.html">Squad</a>
+          <a href="fixtures.html">Fixtures</a>
+          <a href="news.html">News</a>
+          <a href="sponsorship.html">Sponsorship</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-title">Social</div>
+        <div class="footer-social">
+          <a class="social" href="#" aria-label="Facebook">Facebook</a>
+          <a class="social" href="#" aria-label="Instagram">Instagram</a>
+          <a class="social" href="#" aria-label="X">X</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span>© <span id="year"></span> Gasogi Unuited</span>
+        <span class="muted">Privacy • Terms</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+  <script>
+    (function(){
+      const form = document.getElementById('sponsorForm');
+      const alertBox = document.getElementById('sponsorAlert');
+      const pkg = document.getElementById('package');
+      const budget = document.getElementById('budget');
+
+      const year = document.getElementById('year');
+      if(year) year.textContent = String(new Date().getFullYear());
+
+      function show(msg){
+        alertBox.style.display = 'block';
+        alertBox.textContent = msg;
+      }
+
+      function getPrice(){
+        const opt = pkg && pkg.options && pkg.options[pkg.selectedIndex];
+        if(!opt) return null;
+        const price = opt.getAttribute('data-price');
+        if(price == null) return null;
+        const n = parseInt(price, 10);
+        return Number.isFinite(n) ? n : null;
+      }
+
+      if(pkg && budget){
+        const auto = () => {
+          const price = getPrice();
+          if(price != null) budget.value = String(price);
+        };
+        pkg.addEventListener('change', auto);
+        auto();
+      }
+
+      if(!form) return;
+
+      form.addEventListener('submit', (e)=>{
+        e.preventDefault();
+
+        const fullName = document.getElementById('fullName');
+        const phone = document.getElementById('phone');
+        const email2 = document.getElementById('email2');
+        const match = document.getElementById('match');
+        const packageSel = document.getElementById('package');
+        const supporters = document.getElementById('supporters');
+        const message2 = document.getElementById('message2');
+
+        const problems = [];
+        const emailOk = /^\S+@\S+\.\S+$/.test(email2.value.trim());
+        const phoneOk = phone.value.trim().length >= 7;
+        const budgetOk = Number(budget.value) > 0;
+
+        if(!fullName.value.trim()) problems.push('Enter your full name.');
+        if(!phoneOk) problems.push('Enter a valid phone number.');
+        if(!emailOk) problems.push('Enter a valid email.');
+        if(!match.value) problems.push('Select the match to sponsor.');
+        if(!packageSel.value) problems.push('Select a sponsorship package.');
+        if(!supporters.value || parseInt(supporters.value,10) < 1) problems.push('Tickets quantity must be at least 1.');
+        if(!budgetOk) problems.push('Amount must be greater than 0.');
+
+        if(problems.length){
+          show('⚠️ ' + problems[0]);
+          return;
+        }
+
+        const ref = 'GSU-' + Math.random().toString(16).slice(2, 7).toUpperCase();
+        const pkgName = packageSel.options[packageSel.selectedIndex]?.textContent?.trim() || 'Package';
+        const matchName = match.value;
+        const qty = parseInt(supporters.value,10);
+        const amt = budget.value;
+        const customText = message2.value.trim();
+
+        show(`✅ Booking received! Reference: ${ref}.\n\nMatch: ${matchName}\nPackage: ${pkgName}\nTickets: ${qty}\nAmount: ${amt} RWF${customText ? `\nShown as: ${customText}` : ''}`);
+        form.reset();
+        // re-apply budget auto-fill after reset
+        if(pkg && budget){
+          const price = getPrice();
+          if(price != null) budget.value = String(price);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>
+

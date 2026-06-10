@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Squad | Gasogi United</title>
+  <link rel="stylesheet" href="assets/style.css" />
+  <meta name="description" content="Gasogi Unuited squad — player list, positions and profiles." />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">⚽</div>
+        <div>
+          <div class="brand-name">Gasogi Unuited</div>
+          <div class="brand-tag">Official Club Website</div>
+        </div>
+      </div>
+
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">☰</button>
+
+      <nav class="primary-nav" id="primary-nav">
+        <a class="nav-link" href="index.html" data-nav>Home</a>
+        <a class="nav-link active" href="squad.html" data-nav>Squad</a>
+        <a class="nav-link" href="fixtures.html" data-nav>Fixtures & Results</a>
+        <a class="nav-link" href="news.html" data-nav>News</a>
+        <a class="nav-link" href="about.html" data-nav>About</a>
+        <a class="nav-link" href="contact.html" data-nav>Contact</a>
+      </nav>
+
+      <div class="header-cta">
+        <a class="btn btn-primary" href="fixtures.html">View Fixtures</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page-head">
+    <div class="container">
+      <div class="breadcrumb">Squad · Players</div>
+      <h1 style="margin:0 0 8px;">Gasogi Unuited First Team</h1>
+      <p class="muted" style="margin:0; font-weight:750;">Filter by position and explore profiles.</p>
+
+      <div class="filters" aria-label="Squad filters">
+        <label class="note" for="posFilter" style="margin-right:6px;">Position</label>
+        <select id="posFilter">
+          <option value="all">All</option>
+          <option value="Goalkeeper">Goalkeepers</option>
+          <option value="Defender">Defenders</option>
+          <option value="Midfielder">Midfielders</option>
+          <option value="Winger">Wingers</option>
+          <option value="Forward">Forwards</option>
+        </select>
+
+        <label class="note" for="search" style="margin-right:6px;">Search</label>
+        <input id="search" placeholder="Type player name or number" type="text" />
+      </div>
+
+      <section class="section" style="padding:12px 0 26px;">
+        <div class="grid squad-grid" id="playersGrid"></div>
+
+        <!-- Fan FAQ Dropdown -->
+        <div class="card" style="margin-top:16px;">
+          <div style="font-weight:950; font-size:1.05rem; margin-bottom:6px;">Squad Help</div>
+          <div class="note">Quick answers about positions and player info.</div>
+          <div style="margin-top:12px;">
+            <div data-faq-wrapper data-faq-section="general">
+              <select data-faq-select id="faqSelectSquad" style="width:100%;">
+                <option value="">Choose an FAQ…</option>
+              </select>
+              <div data-faq-details></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand">Gasogi Unuited</div>
+        <p class="footer-text">Built for fans — match day vibes, squad updates and results.</p>
+      </div>
+
+      <div>
+        <div class="footer-title">Quick Links</div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="squad.html">Squad</a>
+          <a href="fixtures.html">Fixtures</a>
+          <a href="news.html">News</a>
+          <a href="contact.html">Contact</a>
+        </div>
+      </div>
+
+      <div>
+        <div class="footer-title">Social</div>
+        <div class="footer-social">
+          <a class="social" href="#" aria-label="Facebook">Facebook</a>
+          <a class="social" href="#" aria-label="Instagram">Instagram</a>
+          <a class="social" href="#" aria-label="X">X</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span>© <span id="year"></span> Gasogi Unuited</span>
+        <span class="muted">Privacy • Terms</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/app.js"></script>
+  <script>
+    (function () {
+      const players = [
+        { num: 1, name: 'Kevin M.', pos: 'Goalkeeper', meta: 'Reflex saves • Clean handling' },
+        { num: 2, name: 'Brian O.', pos: 'Defender', meta: 'Aerial strength • Physical duels' },
+        { num: 4, name: 'David K.', pos: 'Defender', meta: 'Passing range • Smart interceptions' },
+        { num: 6, name: 'Samuel R.', pos: 'Defender', meta: 'Compact marking • Quick recoveries' },
+        { num: 8, name: 'James T.', pos: 'Midfielder', meta: 'Ball control • Tempo setting' },
+        { num: 10, name: 'Patrick S.', pos: 'Midfielder', meta: 'Creativity • Chance creation' },
+        { num: 11, name: 'Anthony W.', pos: 'Winger', meta: 'Explosive pace • 1v1 threat' },
+        { num: 9, name: 'Joseph N.', pos: 'Forward', meta: 'Movement • Clinical finishing' }
+      ];
+
+      const year = document.getElementById('year');
+      if (year) year.textContent = String(new Date().getFullYear());
+
+      const grid = document.getElementById('playersGrid');
+      const posFilter = document.getElementById('posFilter');
+      const search = document.getElementById('search');
+
+      function escapeHtml(str) {
+        return String(str)
+          .replaceAll('&', '&amp;')
+          .replaceAll('<', '<')
+          .replaceAll('>', '>')
+          .replaceAll('"', '"')
+          .replaceAll("'", '&#039;');
+      }
+
+      function render() {
+        if (!grid) return;
+        const pos = posFilter ? posFilter.value : 'all';
+        const q = (search ? search.value : '').toLowerCase().trim();
+
+        const filtered = players.filter(p => {
+          const matchPos = pos === 'all' || p.pos === pos;
+          const matchQ = !q || p.name.toLowerCase().includes(q) || String(p.num).includes(q);
+          return matchPos && matchQ;
+        });
+
+        grid.innerHTML = filtered.map(p => `
+          <article class="player">
+            <div class="player-top">
+              <div class="player-photo" aria-hidden="true">👤</div>
+              <div class="player-num">#${escapeHtml(p.num)}</div>
+            </div>
+            <h3>${escapeHtml(p.name)}</h3>
+            <div class="pos">${escapeHtml(p.pos)}</div>
+            <div class="meta">${escapeHtml(p.meta)}</div>
+            <a class="view" href="#" onclick="return false;">View profile →</a>
+          </article>
+        `).join('');
+
+        if (filtered.length === 0) {
+          grid.innerHTML = '<div class="card" style="grid-column:1/-1; text-align:center;">No players found.</div>';
+        }
+      }
+
+      if (posFilter) posFilter.addEventListener('change', render);
+      if (search) search.addEventListener('input', render);
+      render();
+    })();
+  </script>
+</body>
+</html>
+

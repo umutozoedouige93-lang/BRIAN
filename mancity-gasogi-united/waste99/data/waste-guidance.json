@@ -1,0 +1,338 @@
+{
+  "meta": {
+    "title": "Waste Guidance (US-style, informational demo)",
+    "note": "This demo uses common US municipal recycling/compost/hazardous rules patterns. Always check your local program for exact acceptance.",
+    "version": "1.1"
+  },
+  "categories": [
+    "trash",
+    "recycling",
+    "compost",
+    "hazardous",
+    "e-waste",
+    "yard-waste",
+    "donate"
+  ],
+  "rules": [
+    {
+      "id": "paper",
+      "title": "Paper & Cardboard",
+      "category": "recycling",
+      "keywords": [
+        "paper",
+        "newspaper",
+        "mail",
+        "junk mail",
+        "magazine",
+        "cardboard",
+        "box",
+        "shipping box",
+        "paperboard",
+        "cereal box",
+        "toilet paper roll",
+        "paper bag"
+      ],
+      "acceptedIf": [
+        "dry and clean",
+        "no food residue",
+        "flattened cardboard"
+      ],
+      "notAcceptedIf": [
+        "wet or greasy paper",
+        "food-soiled pizza boxes",
+        "laminated/foil-lined paper"
+      ],
+      "prep": [
+        "Remove plastic bags and tape if possible.",
+        "Flatten cardboard boxes to save space.",
+        "Keep paper dry; store indoors if needed."
+      ],
+      "method": "Recycle via curbside paper/cardboard stream if accepted locally."
+    },
+    {
+      "id": "plastics",
+      "title": "Plastics (Containers)",
+      "category": "recycling",
+      "keywords": [
+        "plastic",
+        "bottle",
+        "jug",
+        "container",
+        "water bottle",
+        "soda bottle",
+        "detergent",
+        "soap bottle",
+        "milk jug",
+        "to-go container",
+        "tub",
+        "yogurt tub",
+        "tupperware",
+        "hdpe",
+        "pp",
+        "pet"
+      ],
+      "acceptedIf": [
+        "clean and empty",
+        "cap attached if your program requires"
+      ],
+      "notAcceptedIf": [
+        "plastic film (bags/wrap)",
+        "styrofoam (unless separately accepted)",
+        "food-soiled plastic",
+        "medical sharps"
+      ],
+      "prep": [
+        "Rinse quickly; let drain.",
+        "Empty fully.",
+        "Place in the correct bin (containers vs film) per your local rules."
+      ],
+      "method": "Recycle curbside for accepted container plastics."
+    },
+    {
+      "id": "metal",
+      "title": "Metals (Cans & Foil)",
+      "category": "recycling",
+      "keywords": [
+        "aluminum",
+        "can",
+        "soda can",
+        "beer can",
+        "steel",
+        "tin",
+        "food can",
+        "foil",
+        "aluminum foil"
+      ],
+      "acceptedIf": [
+        "empty and rinsed",
+        "lightly crushed cans if allowed"
+      ],
+      "notAcceptedIf": [
+        "painted/contaminated items",
+        "propane tanks"
+      ],
+      "prep": [
+        "Rinse; dry if possible.",
+        "Remove large non-metal parts."
+      ],
+      "method": "Recycle in metals stream if accepted."
+    },
+    {
+      "id": "glass",
+      "title": "Glass Bottles & Jars",
+      "category": "recycling",
+      "keywords": [
+        "glass",
+        "bottle",
+        "jar",
+        "mason jar",
+        "wine bottle",
+        "pickle jar"
+      ],
+      "acceptedIf": [
+        "empty",
+        "no food or liquid"
+      ],
+      "notAcceptedIf": [
+        "ceramics",
+        "drinking glasses",
+        "light bulbs (treated as special waste)"
+      ],
+      "prep": [
+        "Rinse.",
+        "Remove lids (if your program requires)."
+      ],
+      "method": "Recycle glass bottles/jars if accepted locally."
+    },
+
+    {
+      "id": "electronics",
+      "title": "Electronics (e-waste)",
+      "category": "e-waste",
+      "keywords": [
+        "computer",
+        "laptop",
+        "monitor",
+        "phone",
+        "cell phone",
+        "tablet",
+        "tv",
+        "television",
+        "printer",
+        "keyboard",
+        "mouse",
+        "charger",
+        "cable",
+        "electronics",
+        "e waste",
+        "e-waste"
+      ],
+      "acceptedIf": [
+        "taken to an approved e-waste drop-off or event"
+      ],
+      "notAcceptedIf": [
+        "regular trash"
+      ],
+      "prep": [
+        "Remove batteries if your local program requests.",
+        "Back up data before surrendering devices."
+      ],
+      "method": "Use an e-waste recycler / drop-off (curbside varies by city)."
+    },
+    {
+      "id": "batteries",
+      "title": "Batteries",
+      "category": "hazardous",
+      "keywords": [
+        "battery",
+        "aa",
+        "aaa",
+        "c battery",
+        "d battery",
+        "9v",
+        "button cell",
+        "lithium",
+        "rechargeable",
+        "alkaline"
+      ],
+      "acceptedIf": [
+        "placed in a program-approved container or drop-off"
+      ],
+      "notAcceptedIf": [
+        "loose in regular trash (unless your program explicitly allows)"
+      ],
+      "prep": [
+        "Tape terminals or place in a dedicated battery bag if required.",
+        "Keep separate from loose metal items to avoid shorting."
+      ],
+      "method": "Hazardous/special collection via drop-off events or household hazardous waste sites."
+    },
+
+    {
+      "id": "yard",
+      "title": "Yard Waste",
+      "category": "yard-waste",
+      "keywords": [
+        "grass",
+        "leaves",
+        "tree branches",
+        "brush",
+        "yard waste",
+        "weeds",
+        "hedge clippings",
+        "limbs"
+      ],
+      "acceptedIf": [
+        "collected under yard waste service or accepted at compost sites"
+      ],
+      "notAcceptedIf": [
+        "plastic bags of yard waste (often prohibited)",
+        "stones/soil-heavy debris"
+      ],
+      "prep": [
+        "Use paper yard-waste bags or bins if your program requires.",
+        "Follow local rules for size limits (e.g., branches cut to length)."
+      ],
+      "method": "Place out for yard waste collection or take to a compost/yard depot."
+    },
+
+    {
+      "id": "food",
+      "title": "Food Scraps & Compostables",
+      "category": "compost",
+      "keywords": [
+        "food scraps",
+        "food waste",
+        "fruit",
+        "vegetable",
+        "coffee grounds",
+        "tea leaves",
+        "eggshell",
+        "compost",
+        "compostable"
+      ],
+      "acceptedIf": [
+        "small food scraps (if your program supports composting)"
+      ],
+      "notAcceptedIf": [
+        "plastic-coated paper",
+        "meat/grease if your local compost rules exclude them"
+      ],
+      "prep": [
+        "Keep scraps contained in a compostable liner if required.",
+        "Avoid adding non-compostable contaminants."
+      ],
+      "method": "Compost service or home compost if your local program supports it."
+    },
+
+    {
+      "id": "hazchem",
+      "title": "Household Hazardous Waste (Chemicals)",
+      "category": "hazardous",
+      "keywords": [
+        "paint",
+        "oil-based paint",
+        "solvent",
+        "thinner",
+        "pesticide",
+        "herbicide",
+        "fertilizer",
+        "pool chemical",
+        "bleach",
+        "ammonia",
+        "cleaner",
+        "aerosol",
+        "propane",
+        "gas can"
+      ],
+      "acceptedIf": [
+        "taken to household hazardous waste (HHW) facility or approved events"
+      ],
+      "notAcceptedIf": [
+        "drained into storm drains or regular trash"
+      ],
+      "prep": [
+        "Keep products in original containers when possible.",
+        "Never mix chemicals."
+      ],
+      "method": "HHW drop-off for proper disposal."
+    },
+
+    {
+      "id": "styrofoam",
+      "title": "Styrofoam / Expanded Foam",
+      "category": "trash",
+      "keywords": [
+        "styrofoam",
+        "expanded foam",
+        "foam cup",
+        "foam takeout",
+        "foam container"
+      ],
+      "acceptedIf": [
+        "only if your city offers a special program"
+      ],
+      "notAcceptedIf": [
+        "regular recycling in most programs"
+      ],
+      "prep": [
+        "Keep dry and bag it if required; follow local acceptance rules."
+      ],
+      "method": "Often trash unless your program accepts it (check local guidance)."
+    },
+
+    {
+      "id": "unknown",
+      "title": "When Unsure",
+      "category": "trash",
+      "keywords": [],
+      "acceptedIf": [],
+      "notAcceptedIf": [],
+      "prep": [
+        "When in doubt, check your local waste program’s acceptance list."
+      ],
+      "method": "Use your local ‘what goes where’ tool or contact your hauler."
+    }
+  ]
+}
+

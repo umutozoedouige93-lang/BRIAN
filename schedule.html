@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>WasteWise US — Schedule Planner</title>
+  <link rel="stylesheet" href="../assets/style.css" />
+  <link rel="stylesheet" href="assets/waste.css" />
+  <meta name="description" content="Plan waste collection schedule (demo)." />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <div class="brand">
+        <div class="brand-badge" aria-hidden="true">🗓️</div>
+        <div>
+          <div class="brand-name">WasteWise US</div>
+          <div class="brand-tag">Collection Planner (demo)</div>
+        </div>
+      </div>
+
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="primary-nav">☰</button>
+
+      <nav class="primary-nav" id="primary-nav">
+        <a class="nav-link" href="index.html" data-nav>Home</a>
+        <a class="nav-link" href="sort.html" data-nav>Sort Item</a>
+        <a class="nav-link" href="rules.html" data-nav>Rules</a>
+        <a class="nav-link active" href="schedule.html" data-nav>Schedule</a>
+        <a class="nav-link" href="report.html" data-nav>Report</a>
+        <a class="nav-link" href="faq.html" data-nav>FAQ</a>
+      </nav>
+
+      <div class="header-cta">
+        <a class="btn btn-primary" href="report.html">Report missed</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main" class="page-head">
+    <div class="container">
+      <div class="breadcrumb">Schedule</div>
+      <h1 style="margin:0 0 8px;">Pickup Calendar (demo)</h1>
+      <p class="muted" style="margin:0; font-weight:750;">Enter your ZIP and preferences to see a mock schedule.</p>
+
+      <section class="page-section" style="padding-top:16px;">
+        <div class="waste-card">
+          <form class="form" onsubmit="return false;" style="background:transparent;border:none; padding:0; max-width:none;">
+            <div class="form-grid" style="grid-template-columns:1fr 1fr;">
+              <div>
+                <label class="note" for="zip">ZIP code</label>
+                <input id="zip" type="text" placeholder="e.g., 02139" required />
+              </div>
+              <div>
+                <label class="note" for="household">Home type</label>
+                <select id="household" required>
+                  <option value="house">House</option>
+                  <option value="apartment">Apartment</option>
+                </select>
+              </div>
+              <div>
+                <label class="note" for="serviceStyle">Service style</label>
+                <select id="serviceStyle" required>
+                  <option value="standard">Standard curbside</option>
+                  <option value="with-yard">With yard waste</option>
+                  <option value="compact">Compact program</option>
+                </select>
+              </div>
+              <div>
+                <label class="note" for="reminder">Reminder (days before)</label>
+                <select id="reminder" required>
+                  <option value="2">2 days</option>
+                  <option value="1" selected>1 day</option>
+                  <option value="0">No reminder</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-actions" style="margin-top:14px;">
+              <button id="planBtn" class="btn btn-primary" type="button">Generate schedule</button>
+              <button id="resetBtn" class="btn btn-ghost" type="button">Reset</button>
+              <span class="note">Demo only — integrates real schedules in production.</span>
+            </div>
+          </form>
+
+          <div id="scheduleHost" class="waste-results" aria-live="polite"></div>
+        </div>
+
+        <div style="margin-top:16px;">
+          <div class="card">
+            <div style="font-weight:950; font-size:1.05rem; margin-bottom:6px;">Schedule FAQ</div>
+            <div class="note">Choose questions to learn more.</div>
+            <div style="margin-top:12px;">
+              <div data-faq-wrapper data-faq-section="schedule">
+                <select data-faq-select style="width:100%;">
+                  <option value="">Choose an FAQ…</option>
+                </select>
+                <div data-faq-details></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="footer-brand">WasteWise US</div>
+        <p class="footer-text">Demo schedule planner.</p>
+      </div>
+      <div>
+        <div class="footer-title">Quick Links</div>
+        <div class="footer-links">
+          <a href="index.html">Home</a>
+          <a href="sort.html">Sort</a>
+          <a href="rules.html">Rules</a>
+          <a href="schedule.html">Schedule</a>
+          <a href="report.html">Report</a>
+          <a href="faq.html">FAQ</a>
+        </div>
+      </div>
+      <div>
+        <div class="footer-title">Tip</div>
+        <div class="footer-text" style="margin:0; font-weight:750;">Set out bins according to local times.</div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span>© <span id="year"></span> WasteWise US</span>
+        <span class="muted">Privacy • Terms</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/app-waste.js"></script>
+</body>
+</html>
+
